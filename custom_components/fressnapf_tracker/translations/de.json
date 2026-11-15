@@ -1,0 +1,189 @@
+{
+  "config": {
+    "abort": {
+      "account_change_not_allowed": "Ein Wechsel auf ein anderes Konto ist nicht erlaubt. Bitte lege stattdessen einen neuen Eintrag an.",
+      "already_configured": "Gerät ist bereits konfiguriert"
+    },
+    "error": {
+      "cannot_connect": "Verbindung fehlgeschlagen",
+      "invalid_auth": "Ungültige Authentifizierung",
+      "invalid_phone_number": "Bitte gib eine gültige Telefonnummer ein.",
+      "invalid_sms_code": "Der eingegebene SMS-Code ist ungültig.",
+      "magic_link_timeout": "Der Anmeldelink wurde nicht innerhalb von fünf Minuten geöffnet. Bitte versuche es erneut.",
+      "unknown": "Unerwarteter Fehler"
+    },
+    "progress": {
+      "wait_for_magic_link": "Öffne den Anmeldelink, der an {email} gesendet wurde. Home Assistant macht automatisch weiter, sobald der Link geöffnet wurde. Es wird bis zu fünf Minuten gewartet."
+    },
+    "step": {
+      "email": {
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort"
+        },
+        "data_description": {
+          "email": "Die E-Mail-Adresse deines Fressnapf-Kontos.",
+          "password": "Das Passwort deines Fressnapf-Kontos. Es wird nur zum Anfordern des Anmeldelinks verwendet und nicht gespeichert."
+        },
+        "title": "Mit E-Mail anmelden"
+      },
+      "reauth_confirm": {
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort",
+          "phone_number": "Telefonnummer"
+        },
+        "data_description": {
+          "email": "Die E-Mail-Adresse deines Fressnapf-Kontos.",
+          "password": "Das Passwort deines Fressnapf-Kontos. Es wird nur zum Anfordern des Anmeldelinks verwendet und nicht gespeichert.",
+          "phone_number": "Gib deine Telefonnummer im internationalen Format ein (z. B. +4917612345678)."
+        },
+        "description": "Melde dich erneut bei deinem Fressnapf-Tracker-Konto an, um die Zugangsdaten zu erneuern."
+      },
+      "reauth_sms_code": {
+        "data": {
+          "sms_code": "SMS-Code"
+        },
+        "data_description": {
+          "sms_code": "Gib den SMS-Code ein, den du auf dein Telefon erhalten hast."
+        }
+      },
+      "reconfigure": {
+        "description": "Wähle, wie du dich bei deinem Fressnapf-Tracker-Konto anmeldest.",
+        "menu_options": {
+          "email": "E-Mail-Adresse und Passwort",
+          "sms": "Telefonnummer und SMS-Code"
+        },
+        "title": "Anmeldemethode wählen"
+      },
+      "reconfigure_sms_code": {
+        "data": {
+          "sms_code": "SMS-Code"
+        },
+        "data_description": {
+          "sms_code": "Gib den SMS-Code ein, den du auf dein Telefon erhalten hast."
+        }
+      },
+      "sms": {
+        "data": {
+          "phone_number": "Telefonnummer"
+        },
+        "data_description": {
+          "phone_number": "Gib deine Telefonnummer im internationalen Format ein (z. B. +4917612345678)."
+        },
+        "title": "Mit SMS anmelden"
+      },
+      "sms_code": {
+        "data": {
+          "sms_code": "SMS-Code"
+        },
+        "data_description": {
+          "sms_code": "Gib den SMS-Code ein, den du auf dein Telefon erhalten hast."
+        }
+      },
+      "user": {
+        "description": "Wähle die Anmeldemethode, die dein Fressnapf-Tracker-Konto unterstützt.",
+        "menu_options": {
+          "email": "E-Mail-Adresse und Passwort",
+          "sms": "Telefonnummer und SMS-Code"
+        },
+        "title": "Anmeldemethode wählen"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "seen_recently": {
+        "name": "Kürzlich gesehen"
+      },
+      "walking": {
+        "name": "Spaziergang läuft"
+      }
+    },
+    "light": {
+      "led": {
+        "name": "Taschenlampe"
+      }
+    },
+    "sensor": {
+      "last_seen": {
+        "name": "Zuletzt gesehen"
+      },
+      "subscription_end": {
+        "name": "Abo-Ende"
+      },
+      "distance_total": {
+        "name": "Strecke gesamt"
+      },
+      "walk_time_total": {
+        "name": "Spazierzeit gesamt"
+      },
+      "distance_day": {
+        "name": "Strecke Tag"
+      },
+      "walk_time_day": {
+        "name": "Spazierzeit Tag"
+      },
+      "distance_week": {
+        "name": "Strecke Woche"
+      },
+      "walk_time_week": {
+        "name": "Spazierzeit Woche"
+      },
+      "distance_month": {
+        "name": "Strecke Monat"
+      },
+      "walk_time_month": {
+        "name": "Spazierzeit Monat"
+      },
+      "last_walk_end": {
+        "name": "Letzter Spaziergang: Ende"
+      },
+      "last_walk_distance": {
+        "name": "Letzter Spaziergang: Strecke"
+      },
+      "last_walk_duration": {
+        "name": "Letzter Spaziergang: Dauer"
+      }
+    },
+    "switch": {
+      "energy_saving": {
+        "name": "Schlafmodus"
+      },
+      "live_tracking": {
+        "name": "Live-Tracking"
+      }
+    }
+  },
+  "exceptions": {
+    "api_error": {
+      "message": "Bei der Kommunikation mit der Fressnapf-Tracker-API ist ein Fehler aufgetreten: {error_message}"
+    },
+    "charging": {
+      "message": "Die Taschenlampe kann während des Ladens nicht eingeschaltet werden."
+    },
+    "invalid_auth": {
+      "message": "Deine Anmeldung bei der Fressnapf-Tracker-API ist abgelaufen. Bitte melde dich erneut an."
+    },
+    "low_battery": {
+      "message": "Die Taschenlampe kann wegen niedrigem Akkustand nicht eingeschaltet werden."
+    },
+    "not_seen_recently": {
+      "message": "Die Taschenlampe kann nicht eingeschaltet werden, wenn der Tracker sich länger nicht bewegt hat."
+    }
+  },
+  "issues": {
+    "invalid_fressnapf_tracker": {
+      "description": "Der Fressnapf-GPS-Tracker mit der Seriennummer `{tracker_id}` sendet ungültige Daten. Wahrscheinlich ist der Tracker defekt oder nicht richtig in der App registriert. Bitte entferne den Tracker über die Fressnapf-App. Danach kannst du diese Meldung schließen.",
+      "title": "Ungültiger Fressnapf-GPS-Tracker erkannt"
+    },
+    "subscription_ending": {
+      "title": "Abo des Fressnapf-Trackers läuft bald ab",
+      "description": "Das Abo des Fressnapf-Trackers {tracker_name} endet am {date} (in {days} Tagen). Laut Fressnapf lässt sich das Abo nicht mehr verlängern, danach liefert der Tracker keine Positionen mehr."
+    },
+    "service_ending": {
+      "title": "Fressnapf-Tracker-Dienst wird bald eingestellt",
+      "description": "Fressnapf stellt den Tracker-Dienst am {date} (in {days} Tagen) ein. Danach liefert der Fressnapf-Tracker {tracker_name} keine Positionen mehr, auch wenn sein Abo länger läuft."
+    }
+  }
+}
