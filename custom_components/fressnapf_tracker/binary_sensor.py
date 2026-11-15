@@ -106,7 +106,9 @@ class WalkingBinarySensor(FressnapfTrackerBaseEntity, BinarySensorEntity):
         """Return the last finished walk."""
         last = self.coordinator.walk.last_walk
         return {
+            "last_walk_start": last.get("start"),
             "last_walk_end": last.get("end"),
             "last_walk_distance_km": round(last["dist"] / 1000, 3) if "dist" in last else None,
             "last_walk_duration_min": round(last["time"] / 60, 1) if "time" in last else None,
+            "last_walk_total_min": round(last["total"] / 60, 1) if "total" in last else None,
         }

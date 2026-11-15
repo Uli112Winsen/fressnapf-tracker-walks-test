@@ -149,9 +149,10 @@ class WalkTracker:
         last: dict[str, Any] | None = None
         if isinstance(raw_last, dict):
             last = {}
-            if isinstance(raw_last.get("end"), str):
-                last["end"] = raw_last["end"]
-            for key in ("dist", "time"):
+            for key in ("end", "start"):
+                if isinstance(raw_last.get(key), str):
+                    last[key] = raw_last[key]
+            for key in ("dist", "time", "total"):
                 if finite(raw_last.get(key)):
                     last[key] = float(raw_last[key])
         obj.tr = {
@@ -392,10 +393,14 @@ class WalkTracker:
         tr = self.tr
         dist = max(tr["dist"] - tr.get("w0d", tr["dist"]), 0.0)
         secs = max(tr["time"] - tr.get("w0t", tr["time"]), 0.0)
+        started = tr.get("wts")
+        total = max((when - started).total_seconds(), secs) if started else secs
         tr["last"] = {
+            "start": started.isoformat() if started else None,
             "end": when.isoformat(),
             "dist": round(dist, 1),
             "time": round(secs, 1),
+            "total": round(total, 1),
         }
         self._fire(
             EVENT_WALK_ENDED,
@@ -403,6 +408,7 @@ class WalkTracker:
                 "serial_number": self.device_id,
                 "distance_m": round(dist, 1),
                 "duration_s": round(secs, 1),
+                "total_duration_s": round(total, 1),
                 "ended": when.isoformat(),
             },
         )
