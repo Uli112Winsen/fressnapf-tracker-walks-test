@@ -28,7 +28,6 @@ from .const import (
     TRACK_STILL_WINDOW,
     TRACK_WALK_END_WINDOW,
     TRACK_WALK_MIN_DISTANCE,
-    TRACK_WALK_MIN_TIME,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -414,13 +413,14 @@ class WalkTracker:
         )
 
     def _maybe_qualify(self, when: datetime, lat: float, lng: float) -> None:
-        """Candidate becomes a walk when far enough from start or long enough on the move."""
+        """Candidate becomes a walk once it is far enough from the start point.
+
+        Time alone is not enough: moving around the garden for minutes is no walk.
+        """
         tr = self.tr
         if tr.get("qual") or tr.get("wlat") is None:
             return
-        far = haversine(tr["wlat"], tr["wlng"], lat, lng) >= TRACK_WALK_MIN_DISTANCE
-        long_enough = tr.get("wt", 0.0) >= TRACK_WALK_MIN_TIME
-        if not (far or long_enough):
+        if haversine(tr["wlat"], tr["wlng"], lat, lng) < TRACK_WALK_MIN_DISTANCE:
             return
         tr["qual"] = True
         self._roll(when)
