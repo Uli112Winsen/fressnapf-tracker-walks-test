@@ -26,7 +26,6 @@ TRACK_MOVE_START = 25.0  # m; erst ab dieser Entfernung vom Startpunkt gilt der 
 TRACK_FUTURE_TOLERANCE = 30  # s; Punkte weiter in der Zukunft werden ignoriert
 TRACK_MAX_ACCURACY = 20.0  # m; ungenauere Punkte werden nicht verwendet
 TRACK_WALK_MIN_DISTANCE = 100.0  # m; ab dieser Entfernung vom Start gilt Bewegung als Spaziergang
-TRACK_WALK_MIN_TIME = 180  # s; oder ab dieser Dauer in Bewegung
 TRACK_STILL_WINDOW = 60  # s; ohne Erreichen der Schwelle wird der Startpunkt neu gesetzt (Rauschen)
 TRACK_WALK_END_WINDOW = 600  # s; bestätigter Spaziergang endet erst nach so langem Stillstand (Pausen, Heimweg)
 
