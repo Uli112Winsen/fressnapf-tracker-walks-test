@@ -13,7 +13,7 @@ for the core integration and not meant for production use.
 - **Walks** (`walks.py`): distance and walking time derived from the tracker's positions
   (total / day / week / month), a "last walk" sensor, a "walk in progress" binary sensor
   and the events `fressnapf_tracker_walk_started` / `fressnapf_tracker_walk_ended`.
-  A walk counts as confirmed after 100 m or 3 minutes; GPS jitter and outliers are filtered.
+  A walk counts as confirmed once the tracker is 100 m (straight line) away from where it started; time alone is not enough. GPS jitter and outliers are filtered.
   A walk ends after 10 minutes without progress, so short stops and the way home stay part of one walk.
   The last walk also reports its start and total duration (`last_walk_start`, `last_walk_total_min`).
 - **Live tracking switch** (`live.py`, `switch.py`): calls `PUT .../enable_live_tracking/`
