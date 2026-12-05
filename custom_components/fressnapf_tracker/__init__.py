@@ -12,6 +12,7 @@ from fressnapftracker import (
     Tracker,
 )
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_ACCESS_TOKEN, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
@@ -95,6 +96,12 @@ async def async_setup_entry(
             translation_domain=DOMAIN,
             translation_key="invalid_auth",
         ) from exception
+    except FressnapfTrackerError as exception:
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN,
+            translation_key="api_error",
+            translation_placeholders={"error_message": str(exception)},
+        ) from exception
 
     store = WalkStore(hass, entry.entry_id)
     await store.async_load()
@@ -144,9 +151,11 @@ async def async_remove_config_entry_device(
     hass: HomeAssistant, entry: FressnapfTrackerConfigEntry, device_entry: DeviceEntry
 ) -> bool:
     """Allow removing a device only if its tracker is no longer in the account."""
-    coordinators = getattr(entry, "runtime_data", None)
-    if coordinators is None:
+    if entry.state is not ConfigEntryState.LOADED:
+        # Without the loaded entry we cannot tell which trackers are still
+        # in the account, so no device is removed
         return False
+    coordinators = entry.runtime_data
     serial_numbers = {coordinator.device.serialnumber for coordinator in coordinators}
     stale = [
         identifier
